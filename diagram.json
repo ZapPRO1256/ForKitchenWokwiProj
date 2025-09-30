@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Mr Zap",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -48, "left": -23.96, "attrs": {} },
+    {
+      "type": "wokwi-hx711",
+      "id": "cell1",
+      "top": -112.6,
+      "left": 165.8,
+      "attrs": { "type": "50kg" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 102.4,
+      "left": 236,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "board-ds18b20", "id": "temp1", "top": -135.53, "left": 23.28, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.3", "cell1:GND", "black", [ "h19.2", "v-124.8", "h86.4" ] ],
+    [ "esp:16", "cell1:DT", "white", [ "h28.8", "v-162.7" ] ],
+    [ "esp:4", "cell1:SCK", "gold", [ "h38.4", "v-162.4" ] ],
+    [ "esp:3V3", "cell1:VCC", "red", [ "v-38.4", "h201.75" ] ],
+    [ "esp:GND.3", "lcd1:GND", "black", [ "h96", "v105.6" ] ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "v19.2", "h192.15", "v-28.9" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "h-76.8", "v-124.6" ] ],
+    [ "esp:22", "lcd1:SCL", "green", [ "h76.8", "v162.9" ] ],
+    [ "temp1:VCC", "esp:3V3", "red", [ "v19.2", "h-76.8" ] ],
+    [ "temp1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "temp1:DQ", "esp:2", "green", [ "v57.6", "h96", "v115.2" ] ]
+  ],
+  "dependencies": {}
+}
